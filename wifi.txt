@@ -1,0 +1,2 @@
+$profiles = netsh wlan show profiles | Select-String "All User Profile" | ForEach-Object {($_ -split ":")[1].Trim()}
+foreach ($p in $profiles) {netsh wlan show profile name="$p" key=clear | Select-String "Key Content"}
